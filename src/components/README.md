@@ -4,6 +4,7 @@
 - `knowledge/` — blocks built from page relations (lists, child cards, sources, path banner, knowledge graph),
   index-page pieces (`LetterNav`, `LetterPanel`, `GlossarySheet`) and thematic paths (`PathCard`, `StepProgress`)
 - `navigation/` — sidebar tree, breadcrumbs, table of contents, random page
+- `search/` — full search page panel (field, filters, results)
 - `home/` — home page blocks (recent pages, path cards)
 - `layout/` — header, mode toggle, Ctrl+K command palette, link hover previews
 

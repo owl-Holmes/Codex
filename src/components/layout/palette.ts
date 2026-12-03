@@ -2,17 +2,7 @@
  * Client logic for CommandPalette.astro: keyboard shortcut, lazy Pagefind loading,
  * debounced search and listbox keyboard navigation.
  */
-
-interface PagefindHit {
-  url: string;
-  excerpt: string;
-}
-interface PagefindResult {
-  data: () => Promise<PagefindHit & { meta: { title?: string }; sub_results?: (PagefindHit & { title: string })[] }>;
-}
-interface Pagefind {
-  search: (q: string) => Promise<{ results: PagefindResult[] }>;
-}
+import { loadPagefind, type Pagefind } from '../../lib/pagefind';
 
 /** Wires the palette dialog: Ctrl/Cmd+K and [data-open-palette] buttons open it. */
 export function setupPalette(dialog: HTMLDialogElement): void {
@@ -22,8 +12,7 @@ export function setupPalette(dialog: HTMLDialogElement): void {
   let active = -1;
   let timer: number | undefined;
 
-  const load = () =>
-    (pagefind ??= import(/* @vite-ignore */ `${dialog.dataset.bundle}pagefind.js`) as Promise<Pagefind>);
+  const load = () => (pagefind ??= loadPagefind(dialog.dataset.bundle!));
 
   const open = () => {
     dialog.showModal();

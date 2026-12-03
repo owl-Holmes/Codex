@@ -63,19 +63,20 @@ const editUrl = page?.entry.filePath ? `${SITE.repo}/edit/${SITE.branch}/${page.
     </p>
   )}
   <PathBanner locale={locale} slug={slug} />
-  <article>
+  {/* Tags stay searchable as metadata; the filter values are kept out of the result excerpts. */}
+  <article data-pagefind-meta={data?.tags.length ? `tags:${data.tags.join(' ')}` : undefined}>
     {trail[0] && (
-      <span hidden data-pagefind-filter={t('search.filterSection')}>
+      <span hidden data-pagefind-ignore data-pagefind-filter={t('search.filterSection')}>
         {trail[0].title}
       </span>
     )}
     {data?.tags.map((tag) => (
-      <span hidden data-pagefind-filter={t('search.filterTag')}>
+      <span hidden data-pagefind-ignore data-pagefind-filter={t('search.filterTag')}>
         {tag}
       </span>
     ))}
     {data && (
-      <span hidden data-pagefind-filter={t('search.filterStatus')}>
+      <span hidden data-pagefind-ignore data-pagefind-filter={t('search.filterStatus')}>
         {t(`status.${data.status}`)}
       </span>
     )}
@@ -97,7 +98,7 @@ const editUrl = page?.entry.filePath ? `${SITE.repo}/edit/${SITE.branch}/${page.
     {data && <KnowledgeGraph locale={locale} focus={slug} />}
   </article>
   {editUrl && (
-    <p class="page-footer">
+    <p class="page-footer" data-pagefind-ignore>
       <a href={editUrl}>{t('page.edit')}</a>
     </p>
   )}

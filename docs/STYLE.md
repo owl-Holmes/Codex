@@ -79,7 +79,7 @@ Components (`src/components/knowledge/`):
 | Theme | Section | Mood |
 |---|---|---|
 | `base` | Whole site | Old library: wood, brass, cream |
-| `lab` | Sciences | White laboratory: graph paper, instrument blue, Plex |
+| `lab` | Sciences, search page | White laboratory: graph paper, instrument blue, Plex |
 | `noir` | Investigation | Case file: greys, typewriter headings |
 | `archive` | History | Oxblood ink and gilt |
 | `alchemy` | (unused) | Verdigris and copper |

@@ -25,9 +25,6 @@ const { Content: Notes } = await render(entry);
     <h2 id={id} class="term">
       <a href={`#${id}`} title={t('glossary.permalink')}>
         {entry.data.term}
-        <span class="hash" aria-hidden="true">
-          #
-        </span>
       </a>
     </h2>
     {entry.data.aliases.length > 0 && (
@@ -81,14 +78,15 @@ const { Content: Notes } = await render(entry);
     text-decoration: none;
   }
   /* Permalink hint, visible on hover / keyboard focus only. */
-  .hash {
+  .term a::after {
+    content: '#' / '';
     margin-left: 0.3rem;
     color: var(--color-accent);
     opacity: 0;
     transition: opacity var(--duration) var(--ease);
   }
-  .term a:hover .hash,
-  .term a:focus-visible .hash {
+  .term a:hover::after,
+  .term a:focus-visible::after {
     opacity: 1;
   }
   .aliases {

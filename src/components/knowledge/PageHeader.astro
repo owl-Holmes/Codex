@@ -41,7 +41,7 @@ const cover = data?.cover ? await resolveImage(data.cover, 'cover') : undefined;
     </p>
   )}
   {data && (
-    <p class="meta">
+    <p class="meta" data-pagefind-ignore>
       <span class={`status status--${data.status}`}>{t(`status.${data.status}`)}</span>
       {date && (
         <span>
