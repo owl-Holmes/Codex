@@ -1,5 +1,5 @@
 ---
-/** Titled list of page links resolved from slugs (prerequisites, related, backlinks…). */
+/** Titled list of page links resolved from slugs (prerequisites, related, backlinks…). Not indexed by the search. */
 import type { Locale } from '../../config/site';
 import { resolvePage } from '../../lib/pages';
 import { pageUrl } from '../../lib/urls';
@@ -16,7 +16,7 @@ const items = (await Promise.all(slugs.map((s) => resolvePage(locale, s)))).flat
 ---
 
 {items.length > 0 && (
-  <section class="page-list">
+  <section class="page-list" data-pagefind-ignore>
     <h2 class="block-heading">{heading}</h2>
     <ul>
       {items.map((p) => (

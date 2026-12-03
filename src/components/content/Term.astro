@@ -22,7 +22,7 @@ const tipId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
   <a href={`${pageUrl(locale, 'glossary')}#${id}`} aria-describedby={tipId}>
     <slot />
   </a>
-  <span role="tooltip" id={tipId} class="term-tip">
+  <span role="tooltip" id={tipId} class="term-tip" data-pagefind-ignore>
     <strong>{entry.data.term}</strong> — {entry.data.definition}
   </span>
 </span>

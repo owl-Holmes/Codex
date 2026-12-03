@@ -26,7 +26,7 @@ const empty = Boolean(focus) && data.nodes.length < 2;
 ---
 
 {!empty && (
-  <figure class="graph">
+  <figure class="graph" data-pagefind-ignore={focus ? true : undefined}>
     {focus && <h2 class="block-heading">{t('graph.local')}</h2>}
     <GraphCanvas data={data} locale={locale} width={width} height={height} focus={focus} />
   </figure>
