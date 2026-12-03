@@ -1,10 +1,10 @@
 ---
-/** List of thematic paths. */
+/** List of thematic paths as rich cards (see PathCard). */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PathCard from '../../../components/knowledge/PathCard.astro';
 import { LOCALES, type Locale } from '../../../config/site';
 import { useT } from '../../../i18n/ui';
 import { getPaths } from '../../../lib/paths';
-import { pageUrl } from '../../../lib/urls';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -16,15 +16,23 @@ const paths = await getPaths(locale);
 
 <BaseLayout locale={locale} slug="paths" title={t('paths.title')} description={t('paths.intro')}>
   <h1>{t('paths.title')}</h1>
-  <p>{t('paths.intro')}</p>
-  <ul>
+  <p class="page-intro">{t('paths.intro')}</p>
+  <ul class="paths">
     {paths.map((p) => (
       <li>
-        <a href={pageUrl(locale, `paths/${p.id}`)}>{p.data.title}</a> — {p.data.description}{' '}
-        <small>
-          ({p.data.steps.length} {t('paths.steps')})
-        </small>
+        <PathCard path={p} locale={locale} />
       </li>
     ))}
   </ul>
 </BaseLayout>
+
+<style>
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

@@ -30,7 +30,7 @@ src/
   assets/images/<section>/ Central media folder (mirrors the content tree)
   components/content/     MDX components, auto-registered in components/content/index.ts
   components/knowledge/   Page lists, child cards, sources
-  components/navigation/  Sidebar tree, breadcrumbs, table of contents, prev/next, random page
+  components/navigation/  Sidebar tree, breadcrumbs, table of contents, random page
   components/home/        Home page blocks (recent pages, path cards)
   components/layout/      Header, mode toggle, Ctrl+K palette, link previews, SEO meta
   layouts/                BaseLayout (shell), PageLayout (content pages)
@@ -138,6 +138,8 @@ A balance of **pedagogical** and **encyclopedic**:
 5. TypeScript strict, no `any`. Zero JS by default; client JS only for real interactivity, wrapped in try/catch around storage.
 6. Accessibility WCAG 2.2 AA: semantic HTML, keyboard access, visible focus, `alt` texts, `lang` attributes, reduced motion respected.
 7. Naming: `kebab-case` files/folders, `PascalCase.astro` components.
+8. Visual design: before any UI or styling change, read `docs/STYLE.md` (the owner's visual conventions;
+   it wins over your own taste). Check light, dark and mobile (375 px) before finishing.
 
 ## 8. Verification checklist (run before finishing ANY task, report results honestly)
 

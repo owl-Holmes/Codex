@@ -9,17 +9,19 @@
     color-scheme: light;
     --font-brand: 'Cinzel', 'Trajan Pro', Georgia, serif;
     --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-    --font-body: 'Literata Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-    --font-ui: 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
-    --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    --font-body: 'IBM Plex Sans Variable', system-ui, 'Segoe UI', sans-serif;
+    --font-ui: 'IBM Plex Sans Variable', system-ui, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+    /* Small uppercase labels (.ui-label); the lab theme switches them to monospace. */
+    --font-label: var(--font-ui);
 
-    --color-bg: #f4ede1;
-    --color-surface: #fbf7f0;
+    --color-bg: #f7f2e9;
+    --color-surface: #fffdf9;
     --color-text: #2a1d14;
     --color-muted: #5d4938;
     --color-accent: #8a3416;
     --color-accent-contrast: #fff8ec;
-    --color-border: #ddcdb3;
+    --color-border: #e6d9c3;
     --color-ornament: #a87a35;
 
     --color-wood: #23150d;
@@ -32,7 +34,11 @@
     --on-wood-faint: color-mix(in srgb, var(--color-on-wood) 8%, transparent);
     --on-wood-soft: color-mix(in srgb, var(--color-on-wood) 14%, transparent);
     --on-wood-line: color-mix(in srgb, var(--color-on-wood) 25%, transparent);
-    --page-veil: rgb(244 237 225 / 0.82);
+    --page-veil: rgb(247 242 233 / 0.88);
+    /* Blur of the page artwork, so text stays readable over it (0 = sharp, e.g. lab grid). */
+    --page-art-blur: 6px;
+    /* Muted artwork: less colour behind the text (applied before the veil, see global.css). */
+    --page-art-saturation: 0.55;
     /* Page artwork (background shorthand); themes swap it. Files: src/assets/images/backgrounds/. */
     --page-art: url('../assets/images/backgrounds/library.svg') center / cover no-repeat;
 
@@ -62,11 +68,25 @@
     --radius-lg: 14px;
     --space: 1rem;
     --measure: 76ch;
-    --sidebar-width: 13rem;
+    /* Content pages: symmetric grid (sidebar | content | TOC, side columns of equal width) so the
+       text is centred on the screen, with a wide reading column. */
+    --content-max: 64rem;
+    --sidebar-width: 12.5rem;
+    --toc-width: 12.5rem;
+    --shell-gap: 2rem;
+    --shell-padding: 1.5rem;
+    /* Total width of the centred page (header aligns on it): sidebar + content + TOC. */
+    --shell-max: calc(
+      var(--sidebar-width) + var(--content-max) + var(--toc-width) + 2 * var(--shell-gap) + 2 * var(--shell-padding)
+    );
+    /* Optional rule under h2 headings (themes set e.g. `1px solid …`). */
+    --h2-rule: 0 solid transparent;
+    /* Reading sheet behind the main column: keeps text off the page artwork. */
+    --sheet-bg: color-mix(in srgb, var(--color-bg) 92%, transparent);
     --header-height: 4rem;
 
-    --shadow-sm: 0 1px 2px rgb(35 21 13 / 0.08), 0 2px 6px rgb(35 21 13 / 0.06);
-    --shadow-lg: 0 14px 34px rgb(35 21 13 / 0.18), 0 4px 10px rgb(35 21 13 / 0.1);
+    --shadow-sm: 0 1px 2px rgb(35 21 13 / 0.05), 0 4px 14px rgb(35 21 13 / 0.06);
+    --shadow-lg: 0 18px 40px rgb(35 21 13 / 0.12), 0 4px 12px rgb(35 21 13 / 0.07);
     --glow: 0 0 0 1px var(--color-ornament), 0 10px 30px rgb(212 171 95 / 0.25);
     /* Dimmed page behind dialogs (search palette, image viewer). */
     --backdrop: rgb(10 6 3 / 0.6);
@@ -87,7 +107,7 @@
 
     --color-wood: #120b06;
     --color-wood-2: #2a190d;
-    --page-veil: rgb(21 14 9 / 0.7);
+    --page-veil: rgb(21 14 9 / 0.85);
 
     --leather-1: #e07a50;
     --leather-2: #5fbfa3;
