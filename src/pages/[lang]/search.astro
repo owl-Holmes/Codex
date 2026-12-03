@@ -16,6 +16,13 @@ const locale = Astro.params.lang as Locale;
 const t = useT(locale);
 ---
 
-<BaseLayout locale={locale} slug="search" title={t('search.title')} description={t('search.title')} indexable={false}>
+<BaseLayout
+  locale={locale}
+  slug="search"
+  title={t('search.title')}
+  description={t('search.title')}
+  theme="lab"
+  indexable={false}
+>
   <SearchPanel locale={locale} />
 </BaseLayout>
