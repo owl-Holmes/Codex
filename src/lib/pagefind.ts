@@ -28,7 +28,10 @@ interface PagefindSearch {
 export interface Pagefind {
   options: (options: { excerptLength?: number }) => Promise<void>;
   filters: () => Promise<PagefindFilters>;
-  search: (query: string, options?: { filters?: Record<string, string> }) => Promise<PagefindSearch>;
+  search: (
+    query: string,
+    options?: { filters?: Record<string, string | { any: string[] }> },
+  ) => Promise<PagefindSearch>;
 }
 
 /** Imports Pagefind from its bundle folder; rejects when the index is not built (dev mode). */

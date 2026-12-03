@@ -24,6 +24,7 @@ export function setupSearchPage(panel: HTMLElement): void {
   let index: Promise<[Pagefind, Previews]> | undefined;
   let pending: (() => Promise<PagefindPage>)[] = [];
   let selected: Record<string, string> = {};
+  let sections: string[] = [];
   let run = 0; // identifies the latest search, so a slow older one never overwrites it
   let timer: number | undefined;
 
@@ -31,7 +32,8 @@ export function setupSearchPage(panel: HTMLElement): void {
     (index ??= Promise.all([
       loadPagefind(text.bundle!).then(async (pagefind) => {
         await pagefind.options({ excerptLength: 36 });
-        await pagefind.filters(); // needed for the filter values to come with the results
+        // Also needed for the filter values to come with the results.
+        sections = Object.keys((await pagefind.filters())[text.section!] ?? {});
         return pagefind;
       }),
       fetch(text.previews!)
@@ -112,7 +114,9 @@ export function setupSearchPage(panel: HTMLElement): void {
     }
     try {
       const [pagefind] = await load();
-      const { results, totalFilters = {} } = await pagefind.search(query, { filters: selected });
+      // Only content pages belong to a section: this leaves out the glossary, paths and other indexes.
+      const pagesOnly = { [text.section!]: { any: sections } };
+      const { results, totalFilters = {} } = await pagefind.search(query, { filters: { ...pagesOnly, ...selected } });
       if (current !== run) return;
       pending = results.map((result) => result.data);
       await showResults(true);
